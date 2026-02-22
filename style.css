@@ -1,0 +1,80 @@
+body{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+    overflow-x:hidden;
+}
+#full-project{
+    height: 700px;
+    background-color: #f0eeee;
+    border-radius: 100px;
+    box-shadow: black 0px 0px 10px;
+    padding: 50px;
+    width:90%;
+    max-width:700px;
+}
+#welcome{
+    text-align: center;
+    font-size: larger;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+#form{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+#login {
+    width: 280px;
+    background-color: white;
+    border-radius: 30px;
+    padding-bottom:20px;
+}
+#register {
+    width: 280px;
+    background-color: white;
+    border-radius: 30px;
+    padding-bottom:20px;
+}
+form{
+    margin: 50px;
+    margin-top: 30px;
+}
+input{
+    border-radius: 30px;
+    width: 210px;
+    border: rgb(172, 169, 169) solid;
+    padding: 10px;
+}
+button{
+    width: 180px;
+    border-radius: 20px;
+    border: none;
+    background-color: rgb(48, 60, 48);
+    color: white;
+    transition: 0.4s ease;
+    margin-left:20px ;
+}
+button:hover{
+    cursor: pointer;
+    transform: scale(1.3);
+}
+footer{
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    margin-top:auto;
+    width:100%;
+}
+a{
+    color:green;
+}
+a:hover{
+    color:rgb(255, 77, 0);
+    font-size: larger;
+}
+*{
+    box-sizing: border-box;
+}

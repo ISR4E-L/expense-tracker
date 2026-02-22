@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            margin: 0;
+            background: #ccc;
+            color: #222;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #23342a;
+            color: white;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        button {
+            cursor: pointer;
+            transition: 0.5s;
+            border-radius: 20px;
+            padding: 10px;
+            border: none;
+        }
+
+        button:hover {
+            background-color: #121212;
+            color: white;
+        }
+
+        /* SUMMARY CARDS */
+        .summary {
+            display: flex;
+            gap: 25px;
+            padding: 30px 40px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            flex: 1;
+            min-width: 220px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #1f3d2b;
+        }
+
+        /* CONTROLS */
+        .controls {
+            display: flex;
+            gap: 20px;
+            padding: 20px 40px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        input,
+        select {
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        #SaveBtn {
+            background: #1f3d2b;
+            color: white;
+            border: none;
+        }
+
+        #clearBtn {
+            background: #ddd;
+            border: none;
+        }
+
+        /* HISTORY */
+        .history {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+            height: 200px;
+            overflow-y: auto;
+            text-align: center;
+        }
+
+        .description,
+        .signout {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        /* SIGN OUT BUTTON */
+        #signOutBtn {
+            background: #b83232;
+            color: white;
+            border: none;
+            padding: 20px 50px;
+        }
+
+        /* DARK MODE */
+        .dark {
+            background: #121212;
+            color: #eee;
+        }
+
+        .dark .card,
+        .dark .history,
+        .dark .description,
+        .dark .signout {
+            background: #1e1e1e;
+            color: white;
+        }
+
+        .dark input,
+        .dark select {
+            background: #2a2a2a;
+            color: white;
+            border: 1px solid #444;
+        }
+    </style>
+
+    <script>
+        if (localStorage.getItem("loggedIn") !== "true") {
+            window.location.href = "index.html";
+        }
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Expense Tracker</h1>
+        <button id="modeToggle">Dark Mode</button>
+    </header>
+
+    <section class="summary">
+        <div class="card">
+            <h3>Wallet</h3>
+            <p id="wallet">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Income</h3>
+            <p id="income">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <p id="expenses">0</p>
+        </div>
+    </section>
+
+    <section class="controls">
+        <input type="date" id="date">
+        <select id="type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+            <option value="savings">Savings</option>
+        </select>
+        <input type="text" placeholder="Transaction description">
+        <input type="number" id="amount" placeholder="Amount">
+        <button id="SaveBtn">Save</button>
+        <button id="clearBtn">Clear</button>
+    </section>
+
+    <section class="history">
+        <h3>History</h3>
+        <ul id="historyList"></ul>
+    </section>
+
+    <section class="description">
+        <h3>Description</h3>
+        <p id="descText">Your financial activity will appear here.</p>
+    </section>
+
+    <section class="signout">
+        <button id="signOutBtn">Sign Out</button>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

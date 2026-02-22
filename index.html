@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="full-project">
+        <div id="welcome">
+            <h1>SMART EXPENSE TRACKER</h1>
+            <p>A simple way to record your spending, monitor your budget, and make smarter financial decisions.</p>
+        </div>
+        <br>
+        <br>
+        <div id="form">
+        <div id="register">
+            <form id="registerForm">
+                <h2>Register</h2>
+                <label>Name:</label><br>
+                <input type="text" placeholder="Enter your full name"><br><br>
+                <label>Email:</label><br>
+                <input type="email" placeholder="Enter your email"><br><br>
+                <label>Password:</label><br>
+                <input type="password" placeholder="Enter your password"><br><br>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+        <div id="login">
+            <form id="loginForm">
+                <h2>Login</h2>
+                <label>Name:</label><br>
+                <input type="text" placeholder="Enter your full name"><br><br>
+                <label>Email:</label><br>
+                <input type="email" placeholder="Enter your email"><br><br>
+                <label>Password:</label><br>
+                <input type="password" placeholder="Enter your password"><br><br>
+                <button type="submit">Login</button>
+            </form>
+        </div></div>
+    </div>
+    <footer class="footer">
+        &copy; 2026 L3SOD &bull; Groupwork
+            &bull; <a href="#">Privacy Policy</a>
+            &bull; <a href="#">Terms & Conditions</a>
+    </footer>
+
+<script>
+// ===== GET FORMS =====
+const registerForm = document.getElementById("registerForm");
+const loginForm = document.getElementById("loginForm");
+
+// ===== REGISTER =====
+registerForm.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const inputs = registerForm.querySelectorAll("input");
+
+    const user = {
+        name: inputs[0].value,
+        email: inputs[1].value,
+        password: inputs[2].value
+    };
+
+    if(!user.name || !user.email || !user.password){
+        alert("Please fill all fields");
+        return;
+    }
+
+    localStorage.setItem("user", JSON.stringify(user));
+    alert("Registration successful! Now login.");
+});
+
+// ===== LOGIN =====
+loginForm.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const inputs = loginForm.querySelectorAll("input");
+
+    const name = inputs[0].value;
+    const email = inputs[1].value;
+    const password = inputs[2].value;
+
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+
+    if(!storedUser){
+        alert("No user found. Please register first.");
+        return;
+    }
+
+    if(
+        name === storedUser.name &&
+        email === storedUser.email &&
+        password === storedUser.password
+    ){
+        localStorage.setItem("loggedIn", "true");
+        window.location.href = "tracker.html";
+    }else{
+        alert("Incorrect login details");
+    }
+});
+</script>
+</body>
+</html>
