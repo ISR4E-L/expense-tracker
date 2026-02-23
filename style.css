@@ -78,3 +78,23 @@ a:hover{
 *{
     box-sizing: border-box;
 }
+
+
+body.dark {
+    background-color: #121212;
+    color: white;
+}
+body.dark #login,
+body.dark #register,
+body.dark input,
+body.dark #full-project {
+    background-color: #1e1e1e;
+    color: white;
+    border-color: #555;
+    border: white solid;
+}
+
+body.dark button {
+    background-color: #333;
+    color: white;
+}

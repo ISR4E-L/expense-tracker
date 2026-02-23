@@ -7,6 +7,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <br><br>
+    <div id="button" style="margin-left: 1300px;">
+        <button style="height: 40px;width: 100px;background-color: wheat;color: black;" onclick="toggleDarkMode()">Dark mode</button>
+    </div>
+    <br>
+    <br>
     <div id="full-project">
         <div id="welcome">
             <h1>SMART EXPENSE TRACKER</h1>
@@ -100,6 +106,10 @@ loginForm.addEventListener("submit", function(e){
         alert("Incorrect login details");
     }
 });
+
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+}
 </script>
 </body>
 </html>
